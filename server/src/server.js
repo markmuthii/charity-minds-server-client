@@ -1,9 +1,14 @@
-// Bring in express into the file
-import express from "express";
+import "dotenv/config";
+import express, { json } from "express";
 import { v1Router } from "./routes/v1/index.js";
+import { connectDB } from "./db/config.js";
+
+connectDB();
 
 // Instantiate express
 const app = express();
+
+app.use(json());
 
 // Create the routes
 
